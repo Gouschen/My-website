@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ЧЕРТЁЖ ПРИМИТИВНОГО ДОМА
+  Масштаб: 1 метр = 40px (М 1:50 условно)
+  Структура файла:
+    - <g id="facade">  — фасад (вид спереди)
+    - <g id="plan">    — план этажа (вид сверху)
+    - <g id="stamp">   — штамп (рамка с названием)
+  Чтобы что-то поменять — редактируй нужную группу, всё подписано комментариями.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" font-family="Courier New, monospace">
+
+  <defs>
+    <!-- Стрелка для размерных линий -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dbe9ff"/>
+    </marker>
+    <!-- Сетка чертёжной бумаги: мелкая клетка 20px (0.5 м) -->
+    <pattern id="grid-small" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#2a5288" stroke-width="0.5"/>
+    </pattern>
+    <!-- Крупная клетка 80px (2 м) -->
+    <pattern id="grid-big" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="url(#grid-small)"/>
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#33619e" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- ФОН: классическая «синька» -->
+  <rect width="1200" height="850" fill="#1b3a63"/>
+  <rect width="1200" height="850" fill="url(#grid-big)"/>
+
+  <!-- Рамка листа -->
+  <rect x="20" y="20" width="1160" height="810" fill="none" stroke="#dbe9ff" stroke-width="2"/>
+
+  <!-- Заголовок листа -->
+  <text x="600" y="70" text-anchor="middle" fill="#ffffff" font-size="28" letter-spacing="6">ПРИМИТИВНЫЙ ДОМ</text>
+  <text x="600" y="95" text-anchor="middle" fill="#9fbde4" font-size="14" letter-spacing="3">ПРОЕКТ №1 · МАСШТАБ 1:50 · 1 КЛЕТКА = 0,5 М</text>
+
+  <!-- ================================================================ -->
+  <!-- ФАСАД (вид спереди). Дом 8 x 3 м, конёк крыши +2 м               -->
+  <!-- ================================================================ -->
+  <g id="facade" transform="translate(120,160)" stroke="#e8f1ff" fill="none" stroke-width="2.5">
+
+    <!-- Линия земли -->
+    <line x1="-40" y1="320" x2="380" y2="320" stroke-width="3"/>
+    <!-- Штриховка земли -->
+    <g stroke-width="1">
+      <line x1="-30" y1="320" x2="-40" y2="332"/>
+      <line x1="10"  y1="320" x2="0"   y2="332"/>
+      <line x1="50"  y1="320" x2="40"  y2="332"/>
+      <line x1="90"  y1="320" x2="80"  y2="332"/>
+      <line x1="130" y1="320" x2="120" y2="332"/>
+      <line x1="170" y1="320" x2="160" y2="332"/>
+      <line x1="210" y1="320" x2="200" y2="332"/>
+      <line x1="250" y1="320" x2="240" y2="332"/>
+      <line x1="290" y1="320" x2="280" y2="332"/>
+      <line x1="330" y1="320" x2="320" y2="332"/>
+      <line x1="370" y1="320" x2="360" y2="332"/>
+    </g>
+
+    <!-- Коробка дома: 8 м (320px) x 3 м (120px) -->
+    <rect id="facade-walls" x="0" y="200" width="320" height="120"/>
+
+    <!-- Крыша: двускатная, свесы по 20px, конёк на 2 м (80px) выше стен -->
+    <path id="facade-roof" d="M -20 200 L 160 120 L 340 200 Z"/>
+
+    <!-- Труба на правом скате -->
+    <g id="facade-chimney">
+      <rect x="236" y="125" width="28" height="40"/>
+      <line x1="232" y1="125" x2="268" y2="125" stroke-width="3"/>
+    </g>
+
+    <!-- Дверь: 1 x 2 м, по центру -->
+    <g id="facade-door">
+      <rect x="140" y="240" width="40" height="80"/>
+      <circle cx="172" cy="282" r="3" fill="#e8f1ff"/> <!-- ручка -->
+    </g>
+
+    <!-- Окно левое: 1,2 x 1,2 м -->
+    <g id="facade-window-left">
+      <rect x="50" y="230" width="48" height="48"/>
+      <line x1="74" y1="230" x2="74" y2="278"/> <!-- переплёт вертикальный -->
+      <line x1="50" y1="254" x2="98" y2="254"/> <!-- переплёт горизонтальный -->
+    </g>
+
+    <!-- Окно правое: 1,2 x 1,2 м -->
+    <g id="facade-window-right">
+      <rect x="222" y="230" width="48" height="48"/>
+      <line x1="246" y1="230" x2="246" y2="278"/>
+      <line x1="222" y1="254" x2="270" y2="254"/>
+    </g>
+
+    <!-- Размерные линии фасада -->
+    <g id="facade-dims" stroke="#dbe9ff" stroke-width="1" font-size="14">
+      <!-- Ширина 8000 -->
+      <line x1="0" y1="360" x2="320" y2="360" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <line x1="0" y1="325" x2="0" y2="368"/>
+      <line x1="320" y1="325" x2="320" y2="368"/>
+      <text x="160" y="352" text-anchor="middle" fill="#dbe9ff" stroke="none">8000</text>
+      <!-- Высота до конька 5000 -->
+      <line x1="392" y1="120" x2="392" y2="320" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <line x1="345" y1="120" x2="400" y2="120"/>
+      <line x1="385" y1="320" x2="400" y2="320"/>
+      <text x="404" y="225" fill="#dbe9ff" stroke="none">5000</text>
+    </g>
+
+    <!-- Подпись вида -->
+    <text x="160" y="410" text-anchor="middle" fill="#ffffff" stroke="none" font-size="18" letter-spacing="4">ФАСАД</text>
+    <line x1="90" y1="418" x2="230" y2="418" stroke-width="2"/>
+  </g>
+
+  <!-- ================================================================ -->
+  <!-- ПЛАН ЭТАЖА (вид сверху). Дом 8 x 6 м, стены 0,4 м (16px)          -->
+  <!-- Комната (слева), кухня (справа сверху), санузел (справа снизу)    -->
+  <!-- ================================================================ -->
+  <g id="plan" transform="translate(680,175)" stroke="#e8f1ff" fill="none" stroke-width="2.5">
+
+    <!-- Наружные стены: внешний и внутренний контур -->
+    <rect id="plan-wall-outer" x="0" y="0" width="320" height="240" stroke-width="3"/>
+    <rect id="plan-wall-inner" x="16" y="16" width="288" height="208"/>
+
+    <!-- Внутренняя стена вертикальная (между комнатой и кухней/санузлом) -->
+    <g id="plan-wall-vertical">
+      <line x1="192" y1="16" x2="192" y2="224"/>
+      <line x1="208" y1="16" x2="208" y2="100"/>   <!-- разрыв под дверь кухни -->
+      <line x1="208" y1="140" x2="208" y2="224"/>
+    </g>
+
+    <!-- Внутренняя стена горизонтальная (между кухней и санузлом) -->
+    <g id="plan-wall-horizontal">
+      <line x1="208" y1="120" x2="304" y2="120"/>
+      <line x1="208" y1="136" x2="248" y2="136"/>  <!-- разрыв под дверь санузла -->
+      <line x1="288" y1="136" x2="304" y2="136"/>
+    </g>
+
+    <!-- Входная дверь в нижней стене (совпадает с дверью на фасаде) -->
+    <g id="plan-door-entry">
+      <line x1="140" y1="224" x2="140" y2="240" stroke-width="3"/> <!-- торец проёма -->
+      <line x1="180" y1="224" x2="180" y2="240" stroke-width="3"/>
+      <rect x="138" y="224" width="44" height="16" fill="#1b3a63" stroke="none"/> <!-- вырез в стене -->
+      <line x1="140" y1="224" x2="140" y2="240" stroke-width="3"/>
+      <line x1="180" y1="224" x2="180" y2="240" stroke-width="3"/>
+      <line x1="140" y1="224" x2="176" y2="188" stroke-width="1.5"/> <!-- полотно двери -->
+      <path d="M 176 188 A 51 51 0 0 1 180 224" stroke-width="1" stroke-dasharray="4 3"/> <!-- дуга открывания -->
+    </g>
+
+    <!-- Дверь в кухню (проём в вертикальной стене, y 100–140) -->
+    <g id="plan-door-kitchen">
+      <line x1="208" y1="100" x2="248" y2="96" stroke-width="1.5"/>
+      <path d="M 248 96 A 40 40 0 0 1 208 140" stroke-width="1" stroke-dasharray="4 3"/>
+    </g>
+
+    <!-- Дверь в санузел (проём в горизонтальной стене, x 248–288) -->
+    <g id="plan-door-bath">
+      <line x1="248" y1="136" x2="284" y2="172" stroke-width="1.5"/>
+      <path d="M 284 172 A 51 51 0 0 1 288 136" stroke-width="1" stroke-dasharray="4 3"/>
+    </g>
+
+    <!-- Окна на плане (тройная линия в проёме стены) -->
+    <g id="plan-windows" stroke-width="1.5">
+      <!-- Окно комнаты, нижняя стена (как на фасаде, левое) -->
+      <g id="plan-window-room-south">
+        <rect x="50" y="224" width="48" height="16" fill="#1b3a63" stroke="none"/>
+        <line x1="50" y1="224" x2="50" y2="240" stroke-width="3"/>
+        <line x1="98" y1="224" x2="98" y2="240" stroke-width="3"/>
+        <line x1="50" y1="228" x2="98" y2="228"/>
+        <line x1="50" y1="232" x2="98" y2="232"/>
+        <line x1="50" y1="236" x2="98" y2="236"/>
+      </g>
+      <!-- Окно кухни, нижняя стена (как на фасаде, правое) -->
+      <g id="plan-window-kitchen-south">
+        <rect x="222" y="224" width="48" height="16" fill="#1b3a63" stroke="none"/>
+        <line x1="222" y1="224" x2="222" y2="240" stroke-width="3"/>
+        <line x1="270" y1="224" x2="270" y2="240" stroke-width="3"/>
+        <line x1="222" y1="228" x2="270" y2="228"/>
+        <line x1="222" y1="232" x2="270" y2="232"/>
+        <line x1="222" y1="236" x2="270" y2="236"/>
+      </g>
+      <!-- Окно комнаты, верхняя стена -->
+      <g id="plan-window-room-north">
+        <rect x="70" y="0" width="48" height="16" fill="#1b3a63" stroke="none"/>
+        <line x1="70" y1="0" x2="70" y2="16" stroke-width="3"/>
+        <line x1="118" y1="0" x2="118" y2="16" stroke-width="3"/>
+        <line x1="70" y1="4" x2="118" y2="4"/>
+        <line x1="70" y1="8" x2="118" y2="8"/>
+        <line x1="70" y1="12" x2="118" y2="12"/>
+      </g>
+    </g>
+
+    <!-- Названия помещений и площади -->
+    <g id="plan-labels" stroke="none" fill="#ffffff" font-size="14" text-anchor="middle">
+      <text x="104" y="112" letter-spacing="2">КОМНАТА</text>
+      <text x="104" y="132" fill="#9fbde4">22,9 м²</text>
+      <text x="256" y="60" letter-spacing="2">КУХНЯ</text>
+      <text x="256" y="80" fill="#9fbde4">6,2 м²</text>
+      <text x="256" y="190" letter-spacing="1">САНУЗЕЛ</text>
+      <text x="256" y="210" fill="#9fbde4">5,3 м²</text>
+    </g>
+
+    <!-- Размерные линии плана -->
+    <g id="plan-dims" stroke="#dbe9ff" stroke-width="1" font-size="14">
+      <!-- Ширина 8000 (сверху) -->
+      <line x1="0" y1="-36" x2="320" y2="-36" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <line x1="0" y1="-44" x2="0" y2="-4"/>
+      <line x1="320" y1="-44" x2="320" y2="-4"/>
+      <text x="160" y="-44" text-anchor="middle" fill="#dbe9ff" stroke="none">8000</text>
+      <!-- Глубина 6000 (справа) -->
+      <line x1="356" y1="0" x2="356" y2="240" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <line x1="324" y1="0" x2="364" y2="0"/>
+      <line x1="324" y1="240" x2="364" y2="240"/>
+      <text x="368" y="125" fill="#dbe9ff" stroke="none">6000</text>
+    </g>
+
+    <!-- Подпись вида -->
+    <text x="160" y="300" text-anchor="middle" fill="#ffffff" stroke="none" font-size="18" letter-spacing="4">ПЛАН ЭТАЖА</text>
+    <line x1="55" y1="308" x2="265" y2="308" stroke="#e8f1ff" stroke-width="2"/>
+  </g>
+
+  <!-- ================================================================ -->
+  <!-- ШТАМП (основная надпись)                                          -->
+  <!-- ================================================================ -->
+  <g id="stamp" transform="translate(680,660)" stroke="#dbe9ff" stroke-width="1.5" fill="none">
+    <rect x="0" y="0" width="480" height="140"/>
+    <line x1="0" y1="35" x2="480" y2="35"/>
+    <line x1="0" y1="70" x2="480" y2="70"/>
+    <line x1="0" y1="105" x2="480" y2="105"/>
+    <line x1="240" y1="35" x2="240" y2="140"/>
+    <g stroke="none" fill="#ffffff" font-size="14">
+      <text x="240" y="24" text-anchor="middle" letter-spacing="3">ПРИМИТИВНЫЙ ДОМ · ЛИСТ 1</text>
+      <text x="12" y="59" fill="#9fbde4">Стадия:</text>
+      <text x="120" y="59">Эскиз</text>
+      <text x="252" y="59" fill="#9fbde4">Масштаб:</text>
+      <text x="360" y="59">1:50</text>
+      <text x="12" y="94" fill="#9fbde4">Разработал:</text>
+      <text x="120" y="94">Заказчик</text>
+      <text x="252" y="94" fill="#9fbde4">Чертил:</text>
+      <text x="360" y="94">Claude</text>
+      <text x="12" y="129" fill="#9fbde4">Дата:</text>
+      <text x="120" y="129">02.08.2026</text>
+      <text x="252" y="129" fill="#9fbde4">Ревизия:</text>
+      <text x="360" y="129">1</text>
+    </g>
+  </g>
+
+</svg>
